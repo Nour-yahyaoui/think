@@ -1,0 +1,33 @@
+[package]
+name = "algo-basics"
+version = "0.1.0"
+edition = "2021"
+description = "Learn the basics of algorithms — free axum server, mobile-first UI"
+publish = false
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+tower-http = { version = "0.6", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# NeonDB (serverless Postgres, TLS required) — runtime-checked queries, no offline macros
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "migrate",
+    "time",
+] }
+time = { version = "0.3", features = ["formatting"] }
+
+uuid = { version = "1", features = ["v4"] }
+sha2 = "0.10"
+reqwest = { version = "0.12", default-features = false, features = ["json", "form", "rustls-tls"] }
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# 2,144+ embedded SVG icons, zero runtime deps — icons compiled into the binary
+actix-icons = "1.0"
