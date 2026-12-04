@@ -1,1 +1,1 @@
-# think - ng
+# think - ng app
