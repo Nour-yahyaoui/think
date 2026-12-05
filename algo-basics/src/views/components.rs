@@ -1,5 +1,13 @@
 use actix_icons::icons;
 
+/// Bump when any /static asset changes: appended as ?v= so browsers
+/// can never serve a stale stylesheet or script after a deploy.
+pub const ASSET_VER: &str = "2";
+
+pub fn asset(path: &str) -> String {
+    format!("{path}?v={ASSET_VER}")
+}
+
 /// HTML-escape a value interpolated into markup. Every user-controlled string
 /// (profile names, emails, query echoes) passes through this — no exceptions.
 pub fn esc(s: &str) -> String {
@@ -42,11 +50,17 @@ pub fn i_chevrons_left() -> String { icon(&icons::chevrons_left().to_string(), N
 pub fn i_sparkles() -> String { icon(&icons::sparkles().to_string(), Some("icon-lg")) }
 
 pub fn brand_logo() -> String {
-    r#"<img class="brand-logo" src="/static/img/logo-192.png" alt="" aria-hidden="true">"#.to_string()
+    format!(
+        r#"<img class="brand-logo" src="{}" alt="" aria-hidden="true">"#,
+        asset("/static/img/logo-192.png")
+    )
 }
 
 pub fn login_logo() -> String {
-    r#"<img class="login-logo" src="/static/img/logo-512.png" alt="Think — learn, practice, master algorithms">"#.to_string()
+    format!(
+        r#"<img class="login-logo" src="{}" alt="Think — learn, practice, master algorithms">"#,
+        asset("/static/img/logo-512.png")
+    )
 }
 
 /// Small pill marking a not-yet-enabled destination. Honest dead-button rule:
