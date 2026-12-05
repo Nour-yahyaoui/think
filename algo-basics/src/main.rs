@@ -6,7 +6,7 @@ mod state;
 mod views;
 
 use axum::extract::State;
-use axum::http::{header, HeaderMap, StatusCode};
+use axum::http::{HeaderMap, StatusCode};
 use axum::middleware as axum_mw;
 use axum::response::{Html, IntoResponse, Redirect, Response};
 use axum::routing::get;
@@ -32,13 +32,6 @@ async fn dashboard(
     CurrentUser(user): CurrentUser,
 ) -> Result<Html<String>, crate::errors::AppError> {
     Ok(Html(pages::dashboard_page(&user, state.db_connected())))
-}
-
-async fn favicon() -> impl IntoResponse {
-    (
-        [(header::CONTENT_TYPE, "image/svg+xml")],
-        include_str!("../static/img/favicon.svg"),
-    )
 }
 
 async fn not_found() -> Response {
@@ -94,7 +87,6 @@ async fn main() {
     let app = Router::new()
         .route("/", get(root))
         .route("/app", get(dashboard))
-        .route("/favicon.svg", get(favicon))
         .merge(auth::router())
         .nest_service("/static", ServeDir::new(static_dir))
         .fallback(not_found)

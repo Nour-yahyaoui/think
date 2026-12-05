@@ -31,7 +31,6 @@ pub fn icon(svg: &str, extra_class: Option<&str>) -> String {
 // If the published 1.0.0 ever lacks one, swap to actix_icons::get("<kebab-name>")
 // which returns Option<Icon>.
 
-pub fn i_graduation_cap() -> String { icon(&icons::graduation_cap().to_string(), None) }
 pub fn i_house() -> String { icon(&icons::house().to_string(), None) }
 pub fn i_book_open() -> String { icon(&icons::book_open().to_string(), None) }
 pub fn i_binary() -> String { icon(&icons::binary().to_string(), None) }
@@ -41,6 +40,14 @@ pub fn i_sun() -> String { icon(&icons::sun().to_string(), Some("icon-sun")) }
 pub fn i_moon() -> String { icon(&icons::moon().to_string(), Some("icon-moon")) }
 pub fn i_chevrons_left() -> String { icon(&icons::chevrons_left().to_string(), None) }
 pub fn i_sparkles() -> String { icon(&icons::sparkles().to_string(), Some("icon-lg")) }
+
+pub fn brand_logo() -> String {
+    r#"<img class="brand-logo" src="/static/img/logo-192.png" alt="" aria-hidden="true">"#.to_string()
+}
+
+pub fn login_logo() -> String {
+    r#"<img class="login-logo" src="/static/img/logo-512.png" alt="Think — learn, practice, master algorithms">"#.to_string()
+}
 
 /// Small pill marking a not-yet-enabled destination. Honest dead-button rule:
 /// disabled controls say "Soon" and carry a title, never a fake route.
