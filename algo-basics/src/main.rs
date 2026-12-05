@@ -50,7 +50,7 @@ async fn main() {
     let config = config::Config::from_env();
 
     let migrations_dir =
-        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("migrations");
+        std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/migrations"));
 
     // NeonDB: connect + migrate when DATABASE_URL exists; otherwise run in
     // local demo mode (memory sessions) — the server never refuses to boot
