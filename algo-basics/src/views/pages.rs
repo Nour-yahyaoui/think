@@ -62,7 +62,7 @@ pub fn login_page(cfg: &Config, error: Option<&str>) -> String {
     <p class="login-note">No paid plans, ever. The demo session lives only on this server.</p>
   </section>
 </main>"#,
-        mark = login_logo(),
+        logo = login_logo(),
         error_banner = error_banner,
         google_btn = google_btn,
         github_btn = github_btn,

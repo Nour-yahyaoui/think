@@ -1,7 +1,8 @@
 # Compile verification for algo-basics.
-# The Arena sandbox cannot reach crates.io or the Actions log endpoints, so this
-# workflow is the project's compile gate AND the reporting channel: on failure it
-# posts the full rustc output as a commit comment (readable via api.github.com).
+# The Arena sandbox cannot reach crates.io or the Actions log hosts, so this
+# workflow is the project's compile gate AND the reporting channel: on failure
+# it posts the full rustc output as a commit comment (readable via api.github.com).
+# No continue-on-error anywhere: a failing cargo step fails the job.
 name: rust-check
 
 on:
@@ -26,26 +27,33 @@ jobs:
         run: cargo --version && rustc --version
 
       - name: cargo check
-        id: check
-        run: cargo check 2>&1 | tee check-output.log
-        continue-on-error: true
+        run: |
+          set -o pipefail
+          cargo check 2>&1 | tee check-output.log
 
       - name: cargo build
-        if: steps.check.outcome == 'success'
-        run: cargo build 2>&1 | tee build-output.log
-        continue-on-error: true
+        run: |
+          set -o pipefail
+          cargo build 2>&1 | tee build-output.log
+
+      - name: Confirm the app crate was compiled
+        run: |
+          grep -i "algo-basics" check-output.log
+          grep -i "algo-basics" build-output.log
 
       - name: Post compile errors as commit comment
-        if: always() && steps.check.outcome != 'success'
+        if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          SHA="${{ github.event.pull_request.head.sha || github.sha }}"
           {
-            echo "**cargo check failed** on \`${GITHUB_SHA::7}\` — full rustc output below"
+            echo "**cargo check/build failed** on \`${SHA:0:7}\` — rustc output below"
             echo ""
             echo '```text'
-            tail -c 55000 check-output.log
+            cat check-output.log 2>/dev/null || true
+            cat build-output.log 2>/dev/null || true
             echo '```'
-          } > comment.md
-          gh api --method POST "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" \
-            -F body=@comment.md
+          } > comment-full.md
+          tail -c 58000 comment-full.md > comment.md
+          gh api --method POST "repos/${{ github.repository }}/commits/$SHA/comments" -F body=@comment.md

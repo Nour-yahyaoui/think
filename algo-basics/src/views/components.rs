@@ -70,7 +70,8 @@ pub fn provider_badge(provider: &str) -> String {
 pub fn avatar(name: &str, url: Option<&str>) -> String {
     match url {
         Some(src) => format!(
-            r#"<img class="avatar" src="{src}" alt="" referrerpolicy="no-referrer">"#
+            r#"<img class="avatar" src="{}" alt="" referrerpolicy="no-referrer">"#,
+            esc(src)
         ),
         None => {
             let initial = name

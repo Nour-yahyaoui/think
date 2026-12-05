@@ -67,7 +67,7 @@ pub async fn lookup(state: &AppState, token: &str) -> Option<UserCtx> {
     let hash = hash_token(token);
     match &state.db {
         Some(pool) => {
-            let row = sqlx::query_as::<
+            let row = match sqlx::query_as::<
                 _,
                 (i64, String, String, String, Option<String>, Option<String>),
             >(
@@ -78,8 +78,16 @@ pub async fn lookup(state: &AppState, token: &str) -> Option<UserCtx> {
             .bind(&hash)
             .fetch_optional(pool)
             .await
-            .ok()?;
+            {
+                Ok(Some(row)) => row,
+                Ok(None) => return None,
+                Err(e) => {
+                    tracing::warn!("session lookup failed: {e}");
+                    return None;
+                }
+            };
 
+            let is_demo = row.1 == "demo";
             Some(UserCtx {
                 id: Some(row.0),
                 provider: row.1,
@@ -87,7 +95,7 @@ pub async fn lookup(state: &AppState, token: &str) -> Option<UserCtx> {
                 name: row.3,
                 email: row.4,
                 avatar: row.5,
-                demo: row.1 == "demo",
+                demo: is_demo,
             })
         }
         None => {
