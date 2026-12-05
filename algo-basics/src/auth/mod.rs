@@ -354,11 +354,11 @@ async fn logout(State(state): State<AppState>, headers: HeaderMap) -> Response {
 // Thin per-provider wrappers (axum handlers can't carry extra arguments).
 
 async fn oauth_start_google(State(state): State<AppState>, headers: HeaderMap) -> Response {
-    oauth_start(state, headers, Provider::Google).await
+    oauth_start(State(state), headers, Provider::Google).await
 }
 
 async fn oauth_start_github(State(state): State<AppState>, headers: HeaderMap) -> Response {
-    oauth_start(state, headers, Provider::GitHub).await
+    oauth_start(State(state), headers, Provider::GitHub).await
 }
 
 async fn oauth_callback_google(
