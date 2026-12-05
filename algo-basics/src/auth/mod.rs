@@ -216,7 +216,7 @@ async fn oauth_start(State(state): State<AppState>, headers: HeaderMap, provider
         urlenc(provider.scope()),
         urlenc(&state_token),
     );
-    let mut res = Redirect::to(url).into_response();
+    let mut res = Redirect::to(&url).into_response();
     res.headers_mut().append(
         header::SET_COOKIE,
         state_cookie(&state_token, state.config.cookie_secure),
