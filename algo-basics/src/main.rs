@@ -61,7 +61,7 @@ async fn main() {
             .connect(url)
             .await
         {
-            Ok(pool) => match sqlx::migrate::Migrator::new(&migrations_dir).await {
+            Ok(pool) => match sqlx::migrate::Migrator::new(migrations_dir).await {
                 Ok(migrator) => match migrator.run(&pool).await {
                     Ok(()) => {
                         tracing::info!("Neon Postgres connected — migrations applied");
