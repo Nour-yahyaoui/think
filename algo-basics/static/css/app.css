@@ -352,18 +352,22 @@ html[data-theme="dark"] .icon-moon { display: none; }
   }
   html[data-sidebar="collapsed"] .sidebar { width: var(--sidebar-collapsed); }
 
-  .main {
-    margin-left: var(--sidebar-w);
-    padding: 32px 36px 48px;
+  .app-body {
+    padding-left: var(--sidebar-w);
+    transition: padding-left var(--speed) ease;
   }
-  html[data-sidebar="collapsed"] .main { margin-left: var(--sidebar-collapsed); }
+  html[data-sidebar="collapsed"] .app-body { padding-left: var(--sidebar-collapsed); }
+
+  .main { padding: 40px 36px 48px; }
 
   .hide-collapsed { display: inline-flex; }
   html[data-sidebar="collapsed"] .hide-collapsed { display: none; }
   html[data-sidebar="collapsed"] .brand { justify-content: center; }
   html[data-sidebar="collapsed"] .sidebar-head { flex-direction: column; gap: 10px; }
   html[data-sidebar="collapsed"] .nav-item { justify-content: center; }
-  html[data-sidebar="collapsed"] .usercard { justify-content: center; }
+  html[data-sidebar="collapsed"] .nav-item .soon { display: none; }
+  html[data-sidebar="collapsed"] .sidebar-foot { align-items: center; }
+  html[data-sidebar="collapsed"] .usercard { flex-direction: column; gap: 8px; padding: 8px 6px; }
 
   .sidebar-head {
     display: flex;

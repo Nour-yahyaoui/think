@@ -1,7 +1,7 @@
 use crate::auth::sessions::UserCtx;
 use crate::views::components::{
-    avatar, brand_logo, esc, i_binary, i_book_open, i_chevrons_left, i_house, i_log_out, i_moon,
-    i_power, i_sun, provider_badge,
+    asset, avatar, brand_logo, esc, i_binary, i_book_open, i_chevrons_left, i_house, i_log_out,
+    i_moon, i_power, i_sun, provider_badge,
 };
 
 /// Which nav item is the current page.
@@ -17,21 +17,31 @@ pub enum Nav {
 const THEME_BOOT: &str = r#"<script>(function(){try{var t=localStorage.getItem("ab-theme");document.documentElement.dataset.theme=(t==="dark"||t==="light")?t:"light";if(localStorage.getItem("ab-sidebar")==="collapsed")document.documentElement.dataset.sidebar="collapsed";}catch(e){}})();</script>"#;
 
 fn head(title: &str) -> String {
+    let favicon = asset("/static/img/logo-96.png");
+    let touch_icon = asset("/static/img/logo-192.png");
+    let css = asset("/static/css/app.css");
+    let bidi_js = asset("/static/js/bidi-kit.global.js");
+    let app_js = asset("/static/js/app.js");
     format!(
         r#"<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>{title}</title>
-<link rel="icon" type="image/png" href="/static/img/logo-96.png">
-<link rel="apple-touch-icon" href="/static/img/logo-192.png">
-<link rel="stylesheet" href="/static/css/app.css">
+<link rel="icon" type="image/png" href="{favicon}">
+<link rel="apple-touch-icon" href="{touch_icon}">
+<link rel="stylesheet" href="{css}">
 {THEME_BOOT}
-<script src="/static/js/bidi-kit.global.js" defer></script>
-<script src="/static/js/app.js" defer></script>
+<script src="{bidi_js}" defer></script>
+<script src="{app_js}" defer></script>
 </head>"#,
         title = esc(title),
         THEME_BOOT = THEME_BOOT,
+        favicon = favicon,
+        touch_icon = touch_icon,
+        css = css,
+        bidi_js = bidi_js,
+        app_js = app_js,
     )
 }
 
