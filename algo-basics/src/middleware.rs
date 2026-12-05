@@ -26,7 +26,7 @@ impl FromRequestParts<AppState> for CurrentUser {
     type Rejection = Redirect;
 
     async fn from_request_parts(
-        parts: &mut axum::extract::Parts,
+        parts: &mut axum::http::request::Parts,
         state: &AppState,
     ) -> Result<Self, Self::Rejection> {
         let token = crate::auth::read_cookie(&parts.headers, crate::auth::SESSION_COOKIE)

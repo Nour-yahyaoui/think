@@ -38,14 +38,14 @@ fn head(title: &str) -> String {
 /// Shell for pages before sign-in (login, and nothing else in this demo).
 pub fn public_shell(title: &str, content: &str) -> String {
     format!(
-        r#"<!doctype html>
+        r##"<!doctype html>
 <html lang="en" data-theme="light">
 {head}
 <body class="public-body">
 <a class="skip-link" href="#main">Skip to content</a>
 {content}
 </body>
-</html>"#,
+</html>"##,
         head = head(title),
         content = content,
     )
@@ -167,7 +167,7 @@ fn bottomnav(active: Nav) -> String {
 /// Shell for signed-in pages: sidebar (desktop) / topbar + bottom nav (mobile).
 pub fn app_shell(title: &str, user: &UserCtx, active: Nav, db_connected: bool, content: &str) -> String {
     format!(
-        r#"<!doctype html>
+        r##"<!doctype html>
 <html lang="en" data-theme="light">
 {head}
 <body class="app-body">
@@ -179,7 +179,7 @@ pub fn app_shell(title: &str, user: &UserCtx, active: Nav, db_connected: bool, c
 </main>
 {bottomnav_html}
 </body>
-</html>"#,
+</html>"##,
         head = head(title),
         sidebar_html = sidebar(user, active, db_connected),
         topbar_html = topbar(),

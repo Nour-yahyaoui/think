@@ -49,6 +49,9 @@ async fn main() {
 
     let config = config::Config::from_env();
 
+    let migrations_dir =
+        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("migrations");
+
     // NeonDB: connect + migrate when DATABASE_URL exists; otherwise run in
     // local demo mode (memory sessions) — the server never refuses to boot
     // just because the database isn't wired yet.
@@ -58,13 +61,19 @@ async fn main() {
             .connect(url)
             .await
         {
-            Ok(pool) => match sqlx::migrate!("./migrations").run(&pool).await {
-                Ok(()) => {
-                    tracing::info!("Neon Postgres connected — migrations applied");
-                    Some(pool)
-                }
+            Ok(pool) => match sqlx::migrate::Migrator::new(&migrations_dir).await {
+                Ok(migrator) => match migrator.run(&pool).await {
+                    Ok(()) => {
+                        tracing::info!("Neon Postgres connected — migrations applied");
+                        Some(pool)
+                    }
+                    Err(e) => {
+                        tracing::error!("migrations failed: {e}");
+                        None
+                    }
+                },
                 Err(e) => {
-                    tracing::error!("migrations failed: {e}");
+                    tracing::error!("could not load migrations: {e}");
                     None
                 }
             },
