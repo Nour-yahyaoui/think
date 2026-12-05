@@ -29,7 +29,7 @@ impl FromRequestParts<AppState> for CurrentUser {
         parts: &mut axum::extract::Parts,
         state: &AppState,
     ) -> Result<Self, Self::Rejection> {
-        let token = crate::auth::read_cookie(parts.headers(), crate::auth::SESSION_COOKIE)
+        let token = crate::auth::read_cookie(&parts.headers, crate::auth::SESSION_COOKIE)
             .ok_or_else(|| Redirect::to("/login"))?;
         let user = crate::auth::sessions::lookup(state, &token)
             .await

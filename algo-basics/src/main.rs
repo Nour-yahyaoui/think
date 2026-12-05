@@ -8,7 +8,7 @@ mod views;
 use axum::extract::State;
 use axum::http::{header, HeaderMap, StatusCode};
 use axum::middleware as axum_mw;
-use axum::response::{Html, IntoResponse, Response};
+use axum::response::{Html, IntoResponse, Redirect, Response};
 use axum::routing::get;
 use axum::Router;
 use tower_http::services::ServeDir;
@@ -50,7 +50,7 @@ async fn main() {
     tracing_subscriber::fmt()
         .with_env_filter(
             EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| "info,sqlx=warn".into()),
+                .unwrap_or_else(|_| EnvFilter::new("info,sqlx=warn")),
         )
         .init();
 

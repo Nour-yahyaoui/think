@@ -1,0 +1,29 @@
+# Compile verification for algo-basics.
+# The Arena sandbox cannot reach crates.io, so this workflow is the project's
+# compile gate: every PR and every push to main runs cargo check before a
+# Render deploy (which tracks main) can pick the change up.
+name: rust-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cargo-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: algo-basics
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: cargo --version && rustc --version
+
+      - name: cargo check
+        run: cargo check
+
+      - name: cargo build
+        run: cargo build
