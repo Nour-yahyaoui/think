@@ -1,7 +1,7 @@
 use crate::auth::sessions::UserCtx;
 use crate::config::Config;
 use crate::views::components::{
-    esc, github_logo, google_logo, i_graduation_cap, i_sparkles, provider_badge,
+    esc, github_logo, google_logo, i_sparkles, login_logo, provider_badge,
 };
 use crate::views::layout::{app_shell, public_shell, Nav};
 
@@ -46,7 +46,7 @@ pub fn login_page(cfg: &Config, error: Option<&str>) -> String {
     let content = format!(
         r#"<main class="login-wrap" id="main">
   <section class="card login-card" aria-labelledby="login-title">
-    <div class="login-mark">{mark}</div>
+    <div class="login-mark">{logo}</div>
     <h1 id="login-title">Algo Basics</h1>
     <p class="tagline">Learn the basics of algorithms — free, forever.</p>
     {error_banner}
@@ -62,7 +62,7 @@ pub fn login_page(cfg: &Config, error: Option<&str>) -> String {
     <p class="login-note">No paid plans, ever. The demo session lives only on this server.</p>
   </section>
 </main>"#,
-        mark = i_graduation_cap(),
+        mark = login_logo(),
         error_banner = error_banner,
         google_btn = google_btn,
         github_btn = github_btn,

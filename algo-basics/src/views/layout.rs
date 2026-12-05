@@ -1,7 +1,7 @@
 use crate::auth::sessions::UserCtx;
 use crate::views::components::{
-    avatar, esc, i_binary, i_book_open, i_chevrons_left, i_graduation_cap, i_house, i_log_out,
-    i_moon, i_power, i_sun, provider_badge,
+    avatar, brand_logo, esc, i_binary, i_book_open, i_chevrons_left, i_house, i_log_out, i_moon,
+    i_power, i_sun, provider_badge,
 };
 
 /// Which nav item is the current page.
@@ -23,7 +23,8 @@ fn head(title: &str) -> String {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>{title}</title>
-<link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg">
+<link rel="icon" type="image/png" href="/static/img/logo-96.png">
+<link rel="apple-touch-icon" href="/static/img/logo-192.png">
 <link rel="stylesheet" href="/static/css/app.css">
 {THEME_BOOT}
 <script src="/static/js/bidi-kit.global.js" defer></script>
@@ -84,7 +85,7 @@ fn sidebar(user: &UserCtx, active: Nav, db_connected: bool) -> String {
     format!(
         r#"<aside class="sidebar" id="sidebar" aria-label="Primary">
   <div class="sidebar-head">
-    <a class="brand" href="/app">{i_grad}<span class="brand-name hide-collapsed">Algo Basics</span></a>
+    <a class="brand" href="/app" aria-label="Algo Basics">{logo}<span class="brand-name hide-collapsed">Algo Basics</span></a>
     <button class="icon-btn collapse-btn" type="button" data-action="toggle-sidebar" aria-expanded="true" aria-controls="sidebar" title="Collapse or expand the sidebar">{i_chev}</button>
   </div>
   <nav class="sidebar-nav">
@@ -110,7 +111,7 @@ fn sidebar(user: &UserCtx, active: Nav, db_connected: bool) -> String {
     </div>
   </div>
 </aside>"#,
-        i_grad = i_graduation_cap(),
+        logo = brand_logo(),
         i_chev = i_chevrons_left(),
         nav_dash = nav_link(active, Nav::Dashboard, "/app", &i_house(), "Dashboard", false, true),
         nav_lessons = nav_link(active, Nav::Lessons, "#", &i_book_open(), "Lessons", true, true),
@@ -128,13 +129,13 @@ fn sidebar(user: &UserCtx, active: Nav, db_connected: bool) -> String {
 fn topbar() -> String {
     format!(
         r#"<header class="topbar">
-  <a class="brand" href="/app">{i_grad}<span class="brand-name">Algo Basics</span></a>
+  <a class="brand" href="/app" aria-label="Algo Basics">{logo}<span class="brand-name">Algo Basics</span></a>
   <button class="icon-btn" type="button" data-action="toggle-theme" title="Switch between light and dark">
     {i_sun}{i_moon}
     <span class="visually-hidden">Toggle theme</span>
   </button>
 </header>"#,
-        i_grad = i_graduation_cap(),
+        logo = brand_logo(),
         i_sun = i_sun(),
         i_moon = i_moon(),
     )
