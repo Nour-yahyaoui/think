@@ -24,7 +24,9 @@ time = { version = "0.3", features = ["formatting"] }
 
 uuid = { version = "1", features = ["v4"] }
 sha2 = "0.10"
-reqwest = { version = "0.12", default-features = false, features = ["json", "form", "rustls-tls"] }
+# .form() is core in reqwest 0.12 (serde_urlencoded is a default dependency) —
+# there is no "form" feature; "json" gates .json(), "rustls-tls" keeps TLS on rustls.
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
